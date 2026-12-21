@@ -1,0 +1,215 @@
+/* ==========================================================================
+   SAHAHU ORAL CLINIC — responsive & motion
+   ========================================================================== */
+
+@media (max-width: 1120px) {
+  .main-nav { gap: 20px; }
+  .header-phone span { display: none; }
+  .header-phone { padding: 8px; }
+}
+
+@media (max-width: 1024px) {
+  .main-nav,
+  .header-phone { display: none; }
+  .menu-toggle { display: flex; }
+
+  .hero-layout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .hero-copy { max-width: 700px; }
+  .hero h1 { font-size: clamp(46px, 8.2vw, 74px); }
+  .hero-visual { width: 100%; max-width: 680px; margin-inline: auto; }
+  .skull-stage { min-height: 560px; }
+
+  .why-grid,
+  .anatomy-grid,
+  .visit-grid,
+  .book-grid,
+  .faq-grid { grid-template-columns: 1fr; }
+
+  .why-media,
+  .visit-media { max-width: 620px; }
+  .why-copy { max-width: 720px; }
+  .anatomy-grid { gap: 38px; }
+  .tooth-stage { min-height: 520px; }
+  .anatomy-copy { max-width: 760px; }
+  .faq-intro { position: static; }
+
+  .treatment-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+  .footer-brand { grid-column: 1 / -1; }
+}
+
+@media (max-width: 900px) {
+  .section-head-row {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    align-items: start;
+  }
+  .section-lead { max-width: 62ch; }
+
+  .hero-proof { gap: 12px; }
+  .book-contact { grid-template-columns: 1fr 1fr; }
+
+  .clinic-gallery { grid-template-columns: 1fr 1fr; }
+  .clinic-gallery figure:first-child { grid-column: 1 / -1; }
+  .clinic-gallery figure:first-child img { aspect-ratio: 16 / 8; }
+
+  .footer-top { gap: 30px; }
+}
+
+@media (max-width: 760px) {
+  html { scroll-padding-top: 78px; }
+  .hero { padding-top: 104px; }
+  .hero h1 { font-size: clamp(40px, 10.4vw, 60px); }
+  .hero-lead { font-size: 15.5px; margin-top: 20px; }
+  .hero-actions { gap: 8px; }
+  .hero-actions .btn { flex: 1; min-width: 0; padding-inline: 14px; }
+  .hero-proof {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 32px;
+    padding-top: 20px;
+  }
+  .proof-item strong { font-size: 23px; }
+  .proof-item > span { font-size: 10.5px; }
+
+  .skull-stage { min-height: 480px; border-radius: 20px; }
+  .hud-coords { display: none; }
+  .skull-label { display: none; }
+  .stage-controls { bottom: 44px; }
+  .stage-foot { font-size: 7px; }
+
+  .section { padding: 64px 0; }
+  .section-head { margin-bottom: 30px; }
+  .display { font-size: clamp(32px, 8.5vw, 46px); }
+
+  .why-media::before { display: none; }
+  .fact-grid { grid-template-columns: 1fr 1fr; }
+  .check-list { grid-template-columns: 1fr; }
+
+  .tooth-stage { min-height: 440px; border-radius: 20px; }
+  .layer-tabs { gap: 4px; }
+  .layer-tab { padding: 8px 9px; font-size: 8px; }
+  .layer-panels { min-height: 0; }
+
+  .treatment-grid { grid-template-columns: 1fr; }
+  .treatment-note { flex-direction: column; align-items: flex-start; }
+  .treatment-note .btn { width: 100%; }
+  .emergency-banner { flex-wrap: wrap; }
+  .emergency-banner > div { flex-basis: calc(100% - 52px); }
+  .emergency-banner .btn { width: 100%; }
+
+  .visit-media { max-width: none; }
+  .visit-media > img { aspect-ratio: 5 / 4; }
+  .floating-card { position: relative; left: auto; right: auto; bottom: auto; margin: -46px 14px 0; }
+  .clinic-gallery { grid-template-columns: 1fr; }
+  .clinic-gallery figure:first-child { grid-column: auto; }
+  .clinic-gallery figure:first-child img { aspect-ratio: 4 / 3; }
+
+  .book-contact { grid-template-columns: 1fr 1fr; }
+  .book-card { padding: 18px; }
+  .form-row { grid-template-columns: 1fr; }
+  .form-head { flex-direction: column; align-items: flex-start; gap: 5px; }
+  .time-options span { padding: 9px 4px; font-size: 10px; }
+
+  .footer-top { grid-template-columns: 1fr 1fr; }
+  .footer-brand { grid-column: 1 / -1; }
+  .footer-wordmark { font-size: clamp(66px, 20vw, 130px); }
+
+  .wa-float { padding: 12px; border-radius: 50%; }
+  .wa-float span { display: none; }
+}
+
+@media (max-width: 560px) {
+  .hero-actions { flex-direction: column; align-items: stretch; }
+  .hero-actions .btn { width: 100%; }
+
+  .hero-proof {
+    grid-template-columns: 1fr;
+    gap: 0;
+    border-top: 0;
+    padding-top: 0;
+    margin-top: 30px;
+  }
+  .proof-item {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 11px 0;
+    border-top: 1px solid var(--line);
+  }
+  .proof-item strong { font-size: 24px; min-width: 62px; }
+  .proof-item > span { margin-top: 0; max-width: none; font-size: 11.5px; }
+
+  .skull-stage { min-height: 430px; }
+  .stage-controls {
+    left: 10px;
+    right: 10px;
+    bottom: 40px;
+    gap: 5px;
+    flex-wrap: nowrap;
+  }
+  .view-switch { flex: 1; justify-content: space-between; min-width: 0; }
+  .view-btn { padding: 6px 6px; font-size: 7px; letter-spacing: .03em; }
+  .view-btn .icon { width: 10px; height: 10px; }
+  .blueprint-btn { padding: 7px 7px; font-size: 7px; }
+  .stage-foot { left: 12px; right: 12px; font-size: 6.5px; }
+  .hud-tl { top: 12px; left: 12px; font-size: 7.5px; }
+  .hud-tr { top: 12px; right: 12px; font-size: 7.5px; }
+  .stage-caption { font-size: 10.5px; }
+
+  .section { padding: 56px 0; }
+  .fact-grid { grid-template-columns: 1fr 1fr; }
+  .fact { padding: 15px 13px; }
+  .fact strong { font-size: 25px; }
+
+  .tooth-stage { min-height: 400px; }
+  .anatomy-stats strong { font-size: 18px; }
+  .anatomy-stats span { font-size: 8.5px; }
+
+  .book-contact { grid-template-columns: 1fr; }
+  .book-hours div { flex-direction: column; gap: 2px; }
+  .book-hours strong { text-align: left; }
+  .form-row { grid-template-columns: 1fr; gap: 0; }
+  .success-actions { flex-direction: column; }
+  .success-actions .btn { width: 100%; }
+
+  .footer-top { grid-template-columns: 1fr; }
+  .footer-brand { grid-column: auto; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; }
+  .footer-wordmark { font-size: clamp(58px, 21vw, 100px); }
+}
+
+@media (max-width: 390px) {
+  .hero h1 { font-size: 38px; }
+  .skull-stage { min-height: 400px; }
+  .view-btn { font-size: 6.5px; padding: 6px 5px; }
+  .blueprint-btn { font-size: 6.5px; padding: 6px 6px; }
+  .stage-foot span:last-child { display: none; }
+  .layer-tab { flex: 1; justify-content: center; }
+  .time-options { flex-direction: column; }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+  html.js [data-reveal] { opacity: 1; transform: none; }
+  .ticker-track { animation: none; }
+  .pulse { animation: none; }
+  .loader-ring { animation: none; border-top-color: var(--green-bright); }
+}
+
+/* ---------- Fallbacks ---------- */
+.skull-stage.is-fallback .skull-loader,
+.tooth-stage.is-fallback .tooth-loader { display: none; }
+.skull-stage.is-fallback #skull-canvas,
+.tooth-stage.is-fallback #tooth-canvas { display: none; }
