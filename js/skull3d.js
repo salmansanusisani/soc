@@ -224,8 +224,8 @@ export function initSkull(canvas, stage) {
     let loaded = false;
     let visible = true;
 
-    let targetYaw = VIEWS['three-quarter'].yaw;
-    let targetPitch = VIEWS['three-quarter'].pitch;
+    let targetYaw = 0.18;
+    let targetPitch = 0.04;
     let currentYaw = targetYaw;
     let currentPitch = targetPitch;
     let dragging = false;
@@ -236,16 +236,16 @@ export function initSkull(canvas, stage) {
     let elapsed = 0;
     let introZoom = true;
     let zoomToTeeth = false;
-    let introDelay = 0.9;
-    const wholeBodyTarget = new THREE.Vector3(0, 0.02, 0);
-    const teethTarget = new THREE.Vector3(0, -0.46, 0.16);
+    let introDelay = 0.7;
+    const wholeBodyTarget = new THREE.Vector3(0, -0.08, 0);
+    const teethTarget = new THREE.Vector3(0, -0.58, 0.24);
     let fitDistance = 3.5;
 
     const labelPoints = {
-      cranium: new THREE.Vector3(0.0, 0.56, 0.42),
-      maxilla: new THREE.Vector3(0.0, -0.34, 0.70),
-      mandible: new THREE.Vector3(0.0, -0.80, 0.54),
-      enamel: new THREE.Vector3(0.0, -0.55, 0.82),
+      incisors: new THREE.Vector3(0.0, -0.62, 0.78),
+      canines: new THREE.Vector3(0.24, -0.60, 0.72),
+      premolars: new THREE.Vector3(0.40, -0.54, 0.56),
+      molars: new THREE.Vector3(0.48, -0.46, 0.34),
     };
 
     const applyMaterial = () => {
@@ -448,7 +448,7 @@ export function initSkull(canvas, stage) {
       camera.updateProjectionMatrix();
     };
 
-    const getZoomedDistance = () => fitDistance * (window.innerWidth < 760 ? 0.72 : 0.62);
+    const getZoomedDistance = () => fitDistance * (window.innerWidth < 760 ? 0.56 : 0.46);
 
     const dispatchZoom = () => {
       stage.dispatchEvent(new CustomEvent('skullzoom', { detail: { zoomed: zoomToTeeth } }));
@@ -457,7 +457,7 @@ export function initSkull(canvas, stage) {
     const updateCameraGoal = () => {
       desiredLookTarget.copy(zoomToTeeth ? teethTarget : wholeBodyTarget);
       const distance = zoomToTeeth ? getZoomedDistance() : fitDistance;
-      desiredCameraPos.set(0, zoomToTeeth ? -0.08 : 0.06, distance);
+      desiredCameraPos.set(0, zoomToTeeth ? -0.18 : 0.02, distance);
     };
 
     const resize = () => {
@@ -613,7 +613,7 @@ export function initSkull(canvas, stage) {
       modelGroup.rotation.x = currentPitch + smoothPointerY * 0.04;
 
       lookTarget.lerp(desiredLookTarget, 1 - Math.exp(-2.8 * dt));
-      desiredCameraPos.y = (zoomToTeeth ? -0.08 : 0.06);
+      desiredCameraPos.y = (zoomToTeeth ? -0.18 : 0.02);
       desiredCameraPos.z = zoomToTeeth ? getZoomedDistance() : fitDistance;
       camera.position.lerp(desiredCameraPos, 1 - Math.exp(-2.6 * dt));
       camera.lookAt(lookTarget);

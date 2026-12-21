@@ -4,7 +4,7 @@ import { initToothExplorer } from './tooth3d.js';
 const $ = (selector, context = document) => context.querySelector(selector);
 const $$ = (selector, context = document) => Array.from(context.querySelectorAll(selector));
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const CLINIC_WHATSAPP = '2348000000000';
+const CLINIC_WHATSAPP = '2348055588663';
 
 /* ==========================================================================
    1. 3D — SKULL HERO
@@ -339,7 +339,7 @@ const validateForm = () => {
 
   const digits = phone.value.replace(/\D/g, '');
   if (digits.length < 10 || digits.length > 15) {
-    mark(phone, 'Enter a valid phone number, e.g. +234 800 000 0000.');
+    mark(phone, 'Enter a valid phone number, e.g. 0805 558 8663.');
   } else {
     mark(phone, '');
   }

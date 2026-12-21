@@ -13,11 +13,11 @@ const CROWN_PROFILE = [
   [0.20, 0.98], [0.001, 0.90],
 ];
 
-/* Tapered molar root — rounded apex, slight natural taper */
+/* Molar root — blunt rounded apex, gentle anatomical taper */
 const ROOT_PROFILE = [
-  [0.001, -1.24], [0.055, -1.22], [0.10, -1.14], [0.14, -0.98],
-  [0.17, -0.76], [0.21, -0.52], [0.25, -0.28], [0.29, -0.06],
-  [0.30, 0.10], [0.001, 0.18],
+  [0.001, -1.10], [0.08, -1.09], [0.14, -1.04], [0.19, -0.92],
+  [0.23, -0.74], [0.26, -0.52], [0.29, -0.28], [0.31, -0.04],
+  [0.31, 0.12], [0.001, 0.20],
 ];
 
 const PULP_CHAMBER = [
@@ -169,8 +169,8 @@ export function initToothExplorer(canvas, stage) {
     scene.add(tooth);
 
     const rootTransforms = [
-      { x: -0.30, y: -0.12, rz: -0.18 },
-      { x: 0.30, y: -0.12, rz: 0.18 },
+      { x: -0.26, y: -0.10, rz: -0.12 },
+      { x: 0.26, y: -0.10, rz: 0.12 },
     ];
 
     const makeShell = (mat, renderOrder, inset, rootScale, withRoots) => {
@@ -182,7 +182,16 @@ export function initToothExplorer(canvas, stage) {
       group.add(crown);
       if (withRoots) {
         rootTransforms.forEach(({ x, y, rz }) => {
-          const root = new THREE.Mesh(rootGeo, mat);
+          const root = new THREE.Mesh(rootGeo.clone(), mat);
+          const pos = root.geometry.attributes.position;
+          for (let i = 0; i < pos.count; i++) {
+            const yy = pos.getY(i);
+            const t = Math.max(0, Math.min(1, (-yy) / 1.1));
+            const bend = t * t * 0.08 * (x < 0 ? -1 : 1);
+            pos.setX(i, pos.getX(i) + bend);
+            pos.setZ(i, pos.getZ(i) + t * 0.03);
+          }
+          root.geometry.computeVertexNormals();
           root.position.set(x * inset, y, 0);
           root.rotation.z = rz;
           root.scale.setScalar(inset * rootScale);
@@ -202,7 +211,15 @@ export function initToothExplorer(canvas, stage) {
     chamber.renderOrder = 1;
     pulpGroup.add(chamber);
     rootTransforms.forEach(({ x, y, rz }) => {
-      const canal = new THREE.Mesh(canalGeo, pulpMat);
+      const canal = new THREE.Mesh(canalGeo.clone(), pulpMat);
+      const pos = canal.geometry.attributes.position;
+      for (let i = 0; i < pos.count; i++) {
+        const yy = pos.getY(i);
+        const t = Math.max(0, Math.min(1, (-yy) / 0.96));
+        const bend = t * t * 0.05 * (x < 0 ? -1 : 1);
+        pos.setX(i, pos.getX(i) + bend);
+      }
+      canal.geometry.computeVertexNormals();
       canal.position.set(x * 0.86, y, 0);
       canal.rotation.z = rz;
       canal.scale.setScalar(0.72);
