@@ -8,33 +8,33 @@ import {
 
 /* Molar anatomy profiles — [radius, y], centred around origin */
 const CROWN_PROFILE = [
-  [0.001, -0.56], [0.40, -0.55], [0.56, -0.42], [0.66, -0.18], [0.78, 0.12],
-  [0.88, 0.46], [0.90, 0.76], [0.82, 0.94], [0.62, 1.02], [0.38, 1.02],
-  [0.20, 0.98], [0.001, 0.90],
+  [0.001, -0.30], [0.34, -0.29], [0.50, -0.20], [0.57, -0.02], [0.62, 0.20],
+  [0.64, 0.44], [0.62, 0.64], [0.54, 0.80], [0.40, 0.90], [0.22, 0.94],
+  [0.001, 0.90],
 ];
 
-/* Molar root — blunt rounded apex, gentle anatomical taper */
+/* Molar root — thick, blunt, rounded apex with a slight natural curve */
 const ROOT_PROFILE = [
-  [0.001, -1.10], [0.08, -1.09], [0.14, -1.04], [0.19, -0.92],
-  [0.23, -0.74], [0.26, -0.52], [0.29, -0.28], [0.31, -0.04],
-  [0.31, 0.12], [0.001, 0.20],
+  [0.001, -0.82], [0.07, -0.81], [0.13, -0.77], [0.17, -0.68],
+  [0.20, -0.50], [0.22, -0.28], [0.24, -0.05], [0.24, 0.10],
+  [0.001, 0.18],
 ];
 
 const PULP_CHAMBER = [
-  [0.001, -0.06], [0.18, -0.02], [0.32, 0.20], [0.35, 0.50],
-  [0.27, 0.78], [0.14, 0.94], [0.001, 0.99],
+  [0.001, -0.04], [0.14, -0.01], [0.25, 0.16], [0.28, 0.42],
+  [0.22, 0.64], [0.12, 0.78], [0.001, 0.84],
 ];
 
 const PULP_CANAL = [
-  [0.001, -0.96], [0.022, -0.88], [0.05, -0.58], [0.065, -0.28],
-  [0.07, -0.02], [0.001, 0.08],
+  [0.001, -0.76], [0.02, -0.70], [0.042, -0.48], [0.055, -0.24],
+  [0.06, -0.02], [0.001, 0.06],
 ];
 
 const LAYER_VIEWS = {
-  enamel: { enamel: 0.72, dentin: 0.30, pulp: 0.08, glow: 0.45 },
-  dentin: { enamel: 0.16, dentin: 1.00, pulp: 0.24, glow: 0.65 },
-  pulp: { enamel: 0.12, dentin: 0.18, pulp: 1.00, glow: 1.35 },
-  xray: { enamel: 0.08, dentin: 0.28, pulp: 0.95, glow: 1.10 },
+  enamel: { enamel: 0.72, dentin: 0.58, pulp: 0.06, glow: 0.45 },
+  dentin: { enamel: 0.14, dentin: 1.00, pulp: 0.22, glow: 0.65 },
+  pulp: { enamel: 0.10, dentin: 0.16, pulp: 1.00, glow: 1.25 },
+  xray: { enamel: 0.06, dentin: 0.24, pulp: 0.92, glow: 1.05 },
 };
 
 const clamp = (v, min, max) => Math.min(Math.max(v, min), max);
@@ -118,7 +118,7 @@ export function initToothExplorer(canvas, stage) {
     });
 
     const dentinMat = new THREE.MeshStandardMaterial({
-      color: 0xe6cfa5,
+      color: 0xead9bb,
       roughness: 0.62,
       metalness: 0,
       envMapIntensity: 0.45,
@@ -156,10 +156,10 @@ export function initToothExplorer(canvas, stage) {
       const z = crownPos.getZ(i);
       const radius = Math.hypot(x, z);
       if (radius < 0.002) continue;
-      const weight = smoothstep(0.42, 0.95, y) * (1 - 0.55 * smoothstep(0.96, 1.02, y));
-      const cusps = 1 + 0.085 * Math.cos(4 * Math.atan2(z, x)) * weight;
-      crownPos.setX(i, (x / radius) * radius * cusps);
-      crownPos.setZ(i, (z / radius) * radius * cusps);
+      const weight = smoothstep(0.28, 0.86, y) * (1 - 0.55 * smoothstep(0.88, 0.94, y));
+      const cusps = 1 + 0.065 * Math.cos(4 * Math.atan2(z, x)) * weight;
+      crownPos.setX(i, x * cusps);
+      crownPos.setZ(i, z * cusps);
     }
     crownGeo.computeVertexNormals();
     const chamberGeo = makeLathe(PULP_CHAMBER, 40, 48);
@@ -169,8 +169,9 @@ export function initToothExplorer(canvas, stage) {
     scene.add(tooth);
 
     const rootTransforms = [
-      { x: -0.26, y: -0.10, rz: -0.12 },
-      { x: 0.26, y: -0.10, rz: 0.12 },
+      { x: -0.32, y: -0.23, rz: 0.07, k: 0.86, bend: 0.07 },
+      { x: 0.0, y: -0.31, rz: 0, k: 1.0, bend: 0 },
+      { x: 0.32, y: -0.23, rz: -0.07, k: 0.86, bend: -0.07 },
     ];
 
     const makeShell = (mat, renderOrder, inset, rootScale, withRoots) => {
@@ -181,20 +182,19 @@ export function initToothExplorer(canvas, stage) {
       crown.renderOrder = renderOrder;
       group.add(crown);
       if (withRoots) {
-        rootTransforms.forEach(({ x, y, rz }) => {
+        rootTransforms.forEach(({ x, y, rz, k, bend }) => {
           const root = new THREE.Mesh(rootGeo.clone(), mat);
           const pos = root.geometry.attributes.position;
           for (let i = 0; i < pos.count; i++) {
             const yy = pos.getY(i);
-            const t = Math.max(0, Math.min(1, (-yy) / 1.1));
-            const bend = t * t * 0.08 * (x < 0 ? -1 : 1);
-            pos.setX(i, pos.getX(i) + bend);
-            pos.setZ(i, pos.getZ(i) + t * 0.03);
+            const t = clamp((-yy) / 0.82, 0, 1);
+            pos.setX(i, pos.getX(i) + bend * t * t);
+            pos.setZ(i, pos.getZ(i) + 0.025 * t * t);
           }
           root.geometry.computeVertexNormals();
           root.position.set(x * inset, y, 0);
           root.rotation.z = rz;
-          root.scale.setScalar(inset * rootScale);
+          root.scale.setScalar(inset * rootScale * k);
           root.renderOrder = renderOrder;
           group.add(root);
         });
@@ -202,27 +202,27 @@ export function initToothExplorer(canvas, stage) {
       return group;
     };
 
-    // Enamel covers the crown only; dentin forms the crown and both roots.
+    // Enamel covers the crown only; dentin forms the crown and all three roots.
     tooth.add(makeShell(enamelMat, 3, 1, 1, false));
-    tooth.add(makeShell(dentinMat, 2, 0.86, 0.8, true));
+    tooth.add(makeShell(dentinMat, 2, 0.90, 0.95, true));
 
     const pulpGroup = new THREE.Group();
     const chamber = new THREE.Mesh(chamberGeo, pulpMat);
     chamber.renderOrder = 1;
     pulpGroup.add(chamber);
-    rootTransforms.forEach(({ x, y, rz }) => {
+    rootTransforms.forEach(({ x, y, rz, k, bend }) => {
       const canal = new THREE.Mesh(canalGeo.clone(), pulpMat);
       const pos = canal.geometry.attributes.position;
       for (let i = 0; i < pos.count; i++) {
         const yy = pos.getY(i);
-        const t = Math.max(0, Math.min(1, (-yy) / 0.96));
-        const bend = t * t * 0.05 * (x < 0 ? -1 : 1);
-        pos.setX(i, pos.getX(i) + bend);
+        const t = clamp((-yy) / 0.76, 0, 1);
+        pos.setX(i, pos.getX(i) + bend * 0.6 * t * t);
+        pos.setZ(i, pos.getZ(i) + 0.02 * t * t);
       }
       canal.geometry.computeVertexNormals();
-      canal.position.set(x * 0.86, y, 0);
+      canal.position.set(x * 0.78, y, 0);
       canal.rotation.z = rz;
-      canal.scale.setScalar(0.72);
+      canal.scale.setScalar(0.72 * k);
       canal.renderOrder = 1;
       pulpGroup.add(canal);
     });
@@ -236,9 +236,9 @@ export function initToothExplorer(canvas, stage) {
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(1.02, 0.008, 8, 120), ringMat);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.78, 0.007, 8, 120), ringMat);
     ring.rotation.x = Math.PI / 2;
-    ring.position.y = -1.46;
+    ring.position.y = -1.04;
     scene.add(ring);
 
     const ringMat2 = new THREE.MeshBasicMaterial({
@@ -248,9 +248,9 @@ export function initToothExplorer(canvas, stage) {
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
-    const ring2 = new THREE.Mesh(new THREE.TorusGeometry(1.34, 0.005, 6, 120), ringMat2);
+    const ring2 = new THREE.Mesh(new THREE.TorusGeometry(0.98, 0.005, 6, 120), ringMat2);
     ring2.rotation.x = Math.PI / 2;
-    ring2.position.y = -1.46;
+    ring2.position.y = -1.04;
     scene.add(ring2);
 
     const scanMat = new THREE.MeshBasicMaterial({
@@ -260,7 +260,7 @@ export function initToothExplorer(canvas, stage) {
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
-    const scanRing = new THREE.Mesh(new THREE.TorusGeometry(1.08, 0.006, 8, 120), scanMat);
+    const scanRing = new THREE.Mesh(new THREE.TorusGeometry(0.86, 0.006, 8, 120), scanMat);
     scanRing.rotation.x = Math.PI / 2;
     scanRing.position.y = 0;
     scene.add(scanRing);
@@ -304,14 +304,14 @@ export function initToothExplorer(canvas, stage) {
     reduceQuery.addEventListener?.('change', (event) => { reduceMotion = event.matches; });
 
     let activeLayer = 'enamel';
-    const current = { enamel: 0.72, dentin: 0.30, pulp: 0.08, glow: 0.45 };
+    const current = { enamel: 0.72, dentin: 0.58, pulp: 0.06, glow: 0.45 };
 
     let visible = true;
     let dragging = false;
     let lastX = 0;
     let lastY = 0;
     let spin = 0;
-    let targetYaw = 0.18;
+    let targetYaw = 0.22;
     let targetTilt = 0;
     let currentYaw = targetYaw;
     let currentTilt = 0;
@@ -372,9 +372,9 @@ export function initToothExplorer(canvas, stage) {
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, w < 620 ? 1.55 : 1.8));
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
-      const dist = fitCameraDistance(camera, 1.76, camera.aspect, 1.08);
-      camera.position.set(0, dist * 0.16, dist * 0.98);
-      camera.lookAt(0, -0.08, 0);
+      const dist = fitCameraDistance(camera, 1.15, camera.aspect, 1.08);
+      camera.position.set(0, dist * 0.13, dist * 0.98);
+      camera.lookAt(0, -0.04, 0);
       camera.updateProjectionMatrix();
     };
 
@@ -425,7 +425,7 @@ export function initToothExplorer(canvas, stage) {
 
       tooth.rotation.y = currentYaw + smoothPointerX * 0.14;
       tooth.rotation.x = currentTilt + smoothPointerY * 0.06;
-      tooth.position.y = reduceMotion ? 0 : Math.sin(elapsed * 0.8) * 0.045;
+      tooth.position.y = 0.04 + (reduceMotion ? 0 : Math.sin(elapsed * 0.8) * 0.03);
 
       const view = LAYER_VIEWS[activeLayer] || LAYER_VIEWS.enamel;
       current.enamel = damp(current.enamel, view.enamel, 4.5, dt);
@@ -444,7 +444,7 @@ export function initToothExplorer(canvas, stage) {
         ringMat.opacity = 0.32 + (Math.sin(elapsed * 1.2) * 0.5 + 0.5) * 0.24;
         ring.scale.setScalar(1 + Math.sin(elapsed * 1.2) * 0.015);
         ring2.rotation.z = elapsed * 0.12;
-        scanRing.position.y = -1.2 + (Math.sin(elapsed * 0.55) * 0.5 + 0.5) * 2.35;
+        scanRing.position.y = -0.92 + (Math.sin(elapsed * 0.55) * 0.5 + 0.5) * 1.78;
         scanMat.opacity = 0.14 + (Math.sin(elapsed * 1.1) * 0.5 + 0.5) * 0.16;
         dust.rotation.y = elapsed * 0.06;
         dust.position.y = Math.sin(elapsed * 0.5) * 0.06;

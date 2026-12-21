@@ -58,7 +58,7 @@ export function initSkull(canvas, stage) {
       mid: '#0a2139',
       bottom: '#04101d',
       highlight: 'rgba(195, 222, 255, .72)',
-      rim: 'rgba(118, 185, 0, .35)',
+      rim: 'rgba(74, 155, 255, .34)',
     });
 
     const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
@@ -79,8 +79,8 @@ export function initSkull(canvas, stage) {
     rim.position.set(-4.5, 1.4, -3.6);
     scene.add(rim);
 
-    const greenLight = new THREE.PointLight(0x76b900, 2.2, 4.4, 2);
-    greenLight.position.set(0, -1.08, 0.95);
+    const greenLight = new THREE.PointLight(0x9ed13b, 0.5, 4.2, 2);
+    greenLight.position.set(0, -0.55, 1.35);
     scene.add(greenLight);
 
     const fill = new THREE.PointLight(0xc2d8ff, 5, 8, 2);
@@ -224,7 +224,7 @@ export function initSkull(canvas, stage) {
     let loaded = false;
     let visible = true;
 
-    let targetYaw = 0.18;
+    let targetYaw = 0.24;
     let targetPitch = 0.04;
     let currentYaw = targetYaw;
     let currentPitch = targetPitch;
@@ -237,15 +237,15 @@ export function initSkull(canvas, stage) {
     let introZoom = true;
     let zoomToTeeth = false;
     let introDelay = 0.7;
-    const wholeBodyTarget = new THREE.Vector3(0, -0.08, 0);
-    const teethTarget = new THREE.Vector3(0, -0.58, 0.24);
+    const wholeBodyTarget = new THREE.Vector3(0, -0.04, 0);
+    const teethTarget = new THREE.Vector3(0, -0.65, 0.20);
     let fitDistance = 3.5;
 
     const labelPoints = {
-      incisors: new THREE.Vector3(0.0, -0.62, 0.78),
-      canines: new THREE.Vector3(0.24, -0.60, 0.72),
-      premolars: new THREE.Vector3(0.40, -0.54, 0.56),
-      molars: new THREE.Vector3(0.48, -0.46, 0.34),
+      incisors: new THREE.Vector3(0.0, -0.64, 0.82),
+      canines: new THREE.Vector3(-0.22, -0.61, 0.70),
+      premolars: new THREE.Vector3(0.32, -0.56, 0.52),
+      molars: new THREE.Vector3(-0.40, -0.50, 0.34),
     };
 
     const applyMaterial = () => {
@@ -448,7 +448,7 @@ export function initSkull(canvas, stage) {
       camera.updateProjectionMatrix();
     };
 
-    const getZoomedDistance = () => fitDistance * (window.innerWidth < 760 ? 0.56 : 0.46);
+    const getZoomedDistance = () => fitDistance * (window.innerWidth < 760 ? 0.30 : 0.215);
 
     const dispatchZoom = () => {
       stage.dispatchEvent(new CustomEvent('skullzoom', { detail: { zoomed: zoomToTeeth } }));
@@ -457,7 +457,7 @@ export function initSkull(canvas, stage) {
     const updateCameraGoal = () => {
       desiredLookTarget.copy(zoomToTeeth ? teethTarget : wholeBodyTarget);
       const distance = zoomToTeeth ? getZoomedDistance() : fitDistance;
-      desiredCameraPos.set(0, zoomToTeeth ? -0.18 : 0.02, distance);
+      desiredCameraPos.set(0, zoomToTeeth ? -0.47 : 0.02, distance);
     };
 
     const resize = () => {
@@ -536,7 +536,7 @@ export function initSkull(canvas, stage) {
     const toCamera = new THREE.Vector3();
 
     const updateLabels = () => {
-      if (!loaded || window.innerWidth < 760) {
+      if (!loaded || window.innerWidth < 560) {
         labelEls.forEach((el) => el.classList.remove('is-visible'));
         return;
       }
@@ -561,12 +561,10 @@ export function initSkull(canvas, stage) {
           el.classList.remove('is-visible');
           return;
         }
-        const x = (projected.x * 0.5 + 0.5) * width;
-        const y = (-projected.y * 0.5 + 0.5) * height;
-        if (x < 10 || x > width - 92 || y < 44 || y > height - 78) {
-          el.classList.remove('is-visible');
-          return;
-        }
+        const rawX = (projected.x * 0.5 + 0.5) * width;
+        const rawY = (-projected.y * 0.5 + 0.5) * height;
+        const x = clamp(rawX, 12, width - 96);
+        const y = clamp(rawY, 54, height - 96);
         el.style.transform = `translate(${x}px, ${y}px) translate(0, -50%)`;
         el.classList.add('is-visible');
       });
@@ -613,7 +611,7 @@ export function initSkull(canvas, stage) {
       modelGroup.rotation.x = currentPitch + smoothPointerY * 0.04;
 
       lookTarget.lerp(desiredLookTarget, 1 - Math.exp(-2.8 * dt));
-      desiredCameraPos.y = (zoomToTeeth ? -0.18 : 0.02);
+      desiredCameraPos.y = (zoomToTeeth ? -0.47 : 0.02);
       desiredCameraPos.z = zoomToTeeth ? getZoomedDistance() : fitDistance;
       camera.position.lerp(desiredCameraPos, 1 - Math.exp(-2.6 * dt));
       camera.lookAt(lookTarget);

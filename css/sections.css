@@ -87,7 +87,7 @@
 .hero-visual { position: relative; z-index: 1; }
 .skull-stage {
   position: relative;
-  min-height: clamp(480px, 58vw, 640px);
+  min-height: clamp(440px, 48vw, 560px);
   border-radius: var(--radius-lg);
   border: 1px solid rgba(255, 255, 255, .1);
   background: #071e35;
@@ -110,20 +110,6 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='42' height='42'%3E%3Cpath d='M42 0H0v42' fill='none' stroke='%235ea3ff' stroke-opacity='.1'/%3E%3C/svg%3E");
   background-size: 42px 42px;
 }
-.stage-glow {
-  position: absolute;
-  left: 50%;
-  top: 47%;
-  width: 72%;
-  aspect-ratio: 1;
-  translate: -50% -50%;
-  z-index: 1;
-  background: rgba(31, 111, 235, .12);
-  pointer-events: none;
-}
-.stage-glow-tooth {
-  background: rgba(118, 185, 0, .1);
-}
 #skull-canvas,
 #tooth-canvas {
   position: absolute;
@@ -138,7 +124,6 @@
 #tooth-canvas:active { cursor: grabbing; }
 
 .skull-stage.is-xray { background: #082c4a; }
-.skull-stage.is-xray .stage-glow { background: rgba(118, 185, 0, .16); }
 .skull-stage.is-blueprint { background: #061a2e; }
 .skull-stage.is-blueprint .stage-grid { opacity: 1.4; }
 
