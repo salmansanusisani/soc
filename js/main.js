@@ -4,7 +4,7 @@ import { initToothExplorer } from './tooth3d.js';
 const $ = (selector, context = document) => context.querySelector(selector);
 const $$ = (selector, context = document) => Array.from(context.querySelectorAll(selector));
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const CLINIC_WHATSAPP = '2348055588663';
+const BUSINESS_WHATSAPP = '2348055588663';
 
 /* ==========================================================================
    1. 3D — SKULL HERO
@@ -350,7 +350,7 @@ const validateForm = () => {
     mark(email, '');
   }
 
-  mark(service, service.value ? '' : 'Choose a treatment.');
+  mark(service, service.value ? '' : 'Choose a service.');
   mark(date, !date.value ? 'Choose a preferred date.' : (date.value < todayISO() ? 'Choose a date from today onwards.' : ''));
   mark(consent, consent.checked ? '' : 'Please agree to be contacted about this request.');
 
@@ -417,7 +417,7 @@ form?.addEventListener('submit', (event) => {
   saveRequest({ name, phone, email, service, date, time, notes });
 
   const message = [
-    'Hello Sahahu Oral Clinic, I would like to request an appointment.',
+    'Hello Sahahu Oral Diagnostics, I would like to request an appointment.',
     '',
     `Name: ${name}`,
     `Phone: ${phone}`,
@@ -431,7 +431,7 @@ form?.addEventListener('submit', (event) => {
   ].filter(Boolean).join('\n');
 
   if (whatsappLink) {
-    whatsappLink.href = `https://wa.me/${CLINIC_WHATSAPP}?text=${encodeURIComponent(message)}`;
+    whatsappLink.href = `https://wa.me/${BUSINESS_WHATSAPP}?text=${encodeURIComponent(message)}`;
   }
 
   if (successName) successName.textContent = name.split(/\s+/)[0] || 'friend';

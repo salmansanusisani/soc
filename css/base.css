@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SAHAHU ORAL CLINIC — base system
+   SAHAHU ORAL DIAGNOSTICS — base system
    White paper · emerald green · clinical blue · ink black
    ========================================================================== */
 
@@ -300,9 +300,9 @@ h3 { letter-spacing: -.025em; }
 .brand-text strong { font-size: 18px; font-weight: 750; letter-spacing: .015em; }
 .brand-text span {
   font-family: var(--mono);
-  font-size: 8.5px;
+  font-size: 7.8px;
   font-weight: 600;
-  letter-spacing: .22em;
+  letter-spacing: .16em;
   color: var(--muted);
   margin-top: 5px;
 }
@@ -432,7 +432,7 @@ html.js [data-reveal].is-visible { opacity: 1; transform: none; }
   overflow: hidden;
   background: var(--blue-ink);
   color: rgba(255, 255, 255, .72);
-  padding: clamp(56px, 7vw, 92px) 0 0;
+  padding: clamp(56px, 7vw, 92px) 0 78px;
 }
 .footer-top {
   display: grid;
@@ -506,6 +506,14 @@ html.js [data-reveal].is-visible { opacity: 1; transform: none; }
   border-top: 1px solid rgba(255, 255, 255, .1);
   font-size: 11.5px;
   color: rgba(255, 255, 255, .42);
+}
+.footer-reg {
+  font-family: var(--mono);
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, .34);
 }
 .back-top {
   display: inline-flex;

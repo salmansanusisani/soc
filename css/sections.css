@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SAHAHU ORAL CLINIC — page sections
+   SAHAHU ORAL DIAGNOSTICS — page sections
    ========================================================================== */
 
 /* ---------- Hero ---------- */
@@ -769,6 +769,66 @@
   text-transform: uppercase;
 }
 .clinic-gallery figcaption span { color: var(--green-bright); }
+
+/* ---------- Registration ---------- */
+.registration { background: #fff; border-bottom: 1px solid var(--line); }
+.registration-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
+  gap: clamp(30px, 5vw, 72px);
+  align-items: center;
+}
+.registration-card {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: clamp(24px, 3.2vw, 42px);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.registration-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 5px;
+  background: var(--green);
+}
+.registration-card img { display: block; width: 100%; max-width: 330px; height: auto; }
+.registration-lead {
+  margin: 18px 0 24px;
+  max-width: 64ch;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--body);
+}
+.registration-lead strong { color: var(--ink); font-weight: 650; }
+.registration-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 28px;
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+.registration-facts div { min-width: 0; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.registration-facts dt {
+  font-family: var(--mono);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.registration-facts dd {
+  margin: 5px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 600;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.registration-note { margin-top: 15px; max-width: 62ch; font-size: 11px; line-height: 1.65; color: var(--muted); }
 
 /* ---------- Book ---------- */
 .book {

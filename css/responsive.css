@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SAHAHU ORAL CLINIC — responsive & motion
+   SAHAHU ORAL DIAGNOSTICS — responsive & motion
    ========================================================================== */
 
 @media (max-width: 1120px) {
@@ -56,6 +56,9 @@
   .clinic-gallery figure:first-child { grid-column: 1 / -1; }
   .clinic-gallery figure:first-child img { aspect-ratio: 16 / 8; }
 
+  .registration-grid { grid-template-columns: 1fr; gap: 32px; }
+  .registration-card { width: 100%; max-width: 400px; margin-inline: auto; }
+
   .footer-top { gap: 30px; }
 }
 
@@ -110,6 +113,7 @@
 
   .book-contact { grid-template-columns: 1fr 1fr; }
   .book-card { padding: 18px; }
+  .registration-card { max-width: 310px; padding: 24px; }
   .form-row { grid-template-columns: 1fr; }
   .form-head { flex-direction: column; align-items: flex-start; gap: 5px; }
   .time-options span { padding: 9px 4px; font-size: 10px; }
@@ -123,6 +127,7 @@
 }
 
 @media (max-width: 560px) {
+  .registration-facts { grid-template-columns: 1fr; }
   .hero-actions { flex-direction: column; align-items: stretch; }
   .hero-actions .btn { width: 100%; }
 
@@ -180,6 +185,10 @@
   .footer-brand { grid-column: auto; }
   .footer-bottom { flex-direction: column; align-items: flex-start; }
   .footer-wordmark { font-size: clamp(58px, 21vw, 100px); }
+}
+
+@media (max-width: 380px) {
+  .header-actions > .btn { display: none; }
 }
 
 @media (max-width: 390px) {
